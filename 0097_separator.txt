@@ -1,0 +1,108 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+string s;
+vector<string> Uletter;
+vector<string> Lletter;
+vector<int> integers;
+vector<char> operators;
+
+int getCharType(char c)
+{
+    if (std::isupper(c))
+        return 1;
+    if (std::islower(c))
+        return 2;
+    if (std::isdigit(c))
+        return 3;
+    return 0;
+}
+
+void divider()
+{
+    string currentUpper;
+    string currentNumber;
+    string currentLower;
+
+    for (int i = 0; i < s.size(); i++)
+    {
+        if (isupper(s[i]))
+        {
+            currentUpper += s[i];
+        }
+        else if (isdigit(s[i]))
+        {
+            currentNumber += s[i];
+        }
+        else if (islower(s[i]))
+        {
+            currentLower += s[i];
+        }
+        else
+        {
+            if (!currentUpper.empty())
+            {
+                Uletter.push_back(currentUpper);
+                currentUpper.clear();
+            }
+            if (!currentNumber.empty())
+            {
+                integers.push_back(stoi(currentNumber));
+                currentNumber.clear();
+            }
+            if (!currentLower.empty())
+            {
+                Lletter.push_back(currentLower);
+                currentLower.clear();
+            }
+            operators.push_back(s[i]);
+        }
+
+        if (i == s.size() - 1 || getCharType(s[i]) != getCharType(s[i + 1]))
+        {
+            if (!currentUpper.empty())
+            {
+                Uletter.push_back(currentUpper);
+                currentUpper.clear();
+            }
+            if (!currentNumber.empty())
+            {
+                integers.push_back(stoi(currentNumber));
+                currentNumber.clear();
+            }
+            if (!currentLower.empty())
+            {
+                Lletter.push_back(currentLower);
+                currentLower.clear();
+            }
+        }
+    }
+}
+
+int main()
+{
+    cin >> s;
+    divider();
+
+    cout << "Strs upper: ";
+    for (string str : Uletter)
+        cout << str << " ";
+    cout << endl;
+
+    cout << "continuous integer: ";
+    for (int num : integers)
+        cout << num << " ";
+    cout << endl;
+
+    cout << "operators: ";
+    for (char ch : operators)
+        cout << ch << " ";
+    cout << endl;
+
+    cout << "strs lower: ";
+    for (string str : Lletter)
+        cout << str << " ";
+    cout << endl;
+
+    return 0;
+}
